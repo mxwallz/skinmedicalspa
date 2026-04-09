@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Consultation — Skin Medical Spa, San Francisco</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #f7f4f0;
+      --tan: #e8e0d5;
+      --warm-dark: #1c1a18;
+      --text: #2e2b28;
+      --muted: #7a7168;
+      --accent: #a0896e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: #fff;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--tan);
+      padding: 16px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--warm-dark);
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--warm-dark);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 22px;
+      border-radius: 4px;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    @media (max-width: 640px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 86vh;
+      min-height: 520px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.squarespace-cdn.com/content/v1/5c6c9fb0755be22978c55fc1/1564589720979-UWW12ISLX66MFNPZOSF8/top-Medical-Spa-in-San-Francisco-Bay-Area');
+      background-size: cover;
+      background-position: center top;
+      transform: scale(1.02);
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(20, 18, 15, 0.82) 0%,
+        rgba(20, 18, 15, 0.3) 55%,
+        rgba(20, 18, 15, 0.1) 100%
+      );
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 72px 72px;
+      max-width: 900px;
+    }
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5.5vw, 58px);
+      font-weight: 300;
+      line-height: 1.15;
+      color: #fff;
+      letter-spacing: -0.02em;
+      margin-bottom: 22px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 300;
+    }
+    .hero h1 strong {
+      font-weight: 600;
+    }
+    .hero-sub {
+      font-size: clamp(15px, 2vw, 17px);
+      color: rgba(255,255,255,0.72);
+      max-width: 560px;
+      line-height: 1.65;
+      margin-bottom: 36px;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .btn-hero {
+      background: #fff;
+      color: var(--warm-dark);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 15px 34px;
+      border-radius: 4px;
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+    .hero-note {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+    }
+    @media (max-width: 640px) {
+      .hero-content { padding: 0 24px 48px; }
+    }
+
+    /* ── TRUST STRIP ── */
+    .trust-strip {
+      background: var(--warm-dark);
+      padding: 22px 48px;
+    }
+    .trust-strip-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .trust-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .trust-pill .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .trust-pill span {
+      font-size: 13px;
+      color: rgba(255,255,255,0.72);
+      letter-spacing: 0.02em;
+    }
+    .trust-pill strong {
+      color: #fff;
+      font-weight: 500;
+    }
+
+    /* ── SECTION WRAPPER ── */
+    .section {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 80px 48px;
+    }
+    @media (max-width: 640px) {
+      .section { padding: 56px 24px; }
+    }
+
+    .label-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    /* ── DR COLVIN SECTION ── */
+    .dr-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+    @media (max-width: 720px) {
+      .dr-section { grid-template-columns: 1fr; gap: 40px; }
+    }
+    .dr-photo-wrap {
+      position: relative;
+    }
+    .dr-photo-wrap img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 4px;
+      display: block;
+    }
+    .dr-photo-caption {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      background: rgba(20,18,15,0.82);
+      color: rgba(255,255,255,0.85);
+      font-size: 12px;
+      padding: 8px 14px;
+      border-radius: 3px;
+      letter-spacing: 0.04em;
+    }
+    .dr-text h2 {
+      font-size: clamp(24px, 3.5vw, 32px);
+      font-weight: 400;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      color: var(--warm-dark);
+      margin-bottom: 20px;
+    }
+    .dr-text p {
+      font-size: 15px;
+      color: #555;
+      line-height: 1.75;
+      margin-bottom: 14px;
+    }
+    .credential-block {
+      margin-top: 28px;
+      border-left: 3px solid var(--accent);
+      padding-left: 18px;
+    }
+    .credential-block p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 0;
+    }
+    .credential-block strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--tan);
+      margin: 0 48px;
+    }
+
+    /* ── SERVICES SECTION ── */
+    .services-bg {
+      background: var(--cream);
+      border-top: 1px solid var(--tan);
+      border-bottom: 1px solid var(--tan);
+    }
+    .services-header {
+      margin-bottom: 40px;
+    }
+    .services-header h2 {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 400;
+      color: var(--warm-dark);
+      line-height: 1.3;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 600px) {
+      .services-grid { grid-template-columns: 1fr; }
+    }
+    .service-card {
+      background: #fff;
+      border: 1px solid var(--tan);
+      border-radius: 6px;
+      padding: 24px 26px;
+    }
+    .service-card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--warm-dark);
+      margin-bottom: 8px;
+    }
+    .service-card p {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* ── REVIEWS ── */
+    .reviews-header {
+      margin-bottom: 40px;
+    }
+    .reviews-header h2 {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 400;
+      color: var(--warm-dark);
+    }
+    .reviews-header .rating-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .stars-lg {
+      font-size: 18px;
+      color: var(--accent);
+      letter-spacing: 2px;
+    }
+    .rating-text {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 740px) {
+      .reviews-grid { grid-template-columns: 1fr; }
+    }
+    .review-card {
+      background: var(--cream);
+      border: 1px solid var(--tan);
+      border-radius: 6px;
+      padding: 24px;
+    }
+    .review-card .stars {
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+    }
+    .review-card blockquote {
+      font-size: 14px;
+      color: #444;
+      line-height: 1.65;
+      font-style: italic;
+      margin-bottom: 14px;
+    }
+    .review-card .reviewer {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── CTA SECTION ── */
+    .cta-bg {
+      background: var(--warm-dark);
+      padding: 80px 48px;
+      text-align: center;
+    }
+    .cta-inner {
+      max-width: 580px;
+      margin: 0 auto;
+    }
+    .cta-inner .label-tag { color: var(--accent); }
+    .cta-inner h2 {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 300;
+      color: #fff;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      margin-bottom: 16px;
+    }
+    .cta-inner p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+    .btn-cta {
+      display: inline-block;
+      background: #fff;
+      color: var(--warm-dark);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 16px 40px;
+      border-radius: 4px;
+      text-decoration: none;
+    }
+    .cta-detail {
+      display: block;
+      font-size: 12px;
+      color: rgba(255,255,255,0.35);
+      margin-top: 16px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--tan);
+      padding: 28px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    footer p {
+      font-size: 12px;
+      color: #bbb;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Skin Medical Spa</span>
+  <ul class="nav-links">
+    <li><a href="#about">About Dr. Colvin</a></li>
+    <li><a href="#services">Treatments</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+  </ul>
+  <a href="#book" class="nav-cta">Book Free Consult</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">San Francisco &nbsp;·&nbsp; Union Street &nbsp;·&nbsp; Est. 2005</p>
+    <h1>
+      The Botox Physician<br>
+      <em>Who Trains</em> <strong>Other Physicians.</strong>
+    </h1>
+    <p class="hero-sub">
+      Dr. Robert Colvin is a national instructor for Allergan — the company behind Botox and Juvederm.
+      He travels the country teaching other MDs proper technique. His practice has been at 1825 Union Street for 20 years.
+    </p>
+    <div class="hero-actions">
+      <a href="#book" class="btn-hero">Book a Complimentary Consultation</a>
+      <span class="hero-note">No commitment. Takes 2 minutes.</span>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-strip-inner">
+    <div class="trust-pill">
+      <span class="dot"></span>
+      <span><strong>4.7 Stars</strong> — 139 Yelp Reviews</span>
+    </div>
+    <div class="trust-pill">
+      <span class="dot"></span>
+      <span><strong>20 Years</strong> in Practice</span>
+    </div>
+    <div class="trust-pill">
+      <span class="dot"></span>
+      <span><strong>Allergan</strong> National Instructor</span>
+    </div>
+    <div class="trust-pill">
+      <span class="dot"></span>
+      <span><strong>CPMC</strong> San Francisco Medical Staff</span>
+    </div>
+  </div>
+</div>
+
+<!-- DR COLVIN SECTION -->
+<div id="about" class="section">
+  <div class="dr-section">
+    <div class="dr-photo-wrap">
+      <img
+        src="https://images.squarespace-cdn.com/content/v1/5c6c9fb0755be22978c55fc1/1558352139560-BH8TG5RMIYMR7KVNHLZE/Botox-injector-in-San-Francisco"
+        alt="Dr. Robert Colvin, MD — Skin Medical Spa San Francisco"
+      />
+      <span class="dr-photo-caption">Dr. Robert Colvin, MD</span>
+    </div>
+    <div class="dr-text">
+      <span class="label-tag">About the Physician</span>
+      <h2>Board-Certified. 20 Years at This Practice. He Trains the Field.</h2>
+      <p>
+        Dr. Colvin trained in Emergency Medicine at Wright State University and spent years on the
+        medical staff at CPMC San Francisco. He transitioned to aesthetic medicine full-time in 2005
+        and has practiced at 1825 Union Street since.
+      </p>
+      <p>
+        Most patients don't realize that injector skill varies significantly from provider to provider.
+        At Skin Medical Spa, the person holding the needle is the same person other physicians fly in to
+        learn from. That difference shows in the results.
+      </p>
+      <div class="credential-block">
+        <p>
+          <strong>Allergan National Instructor</strong> — certified to train physicians on Botox
+          and dermal filler technique across the United States. One of the most technically
+          credentialed injectors practicing in the Bay Area.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider" />
+
+<!-- SERVICES -->
+<div id="services" class="services-bg">
+  <div class="section">
+    <div class="services-header">
+      <span class="label-tag">Treatments</span>
+      <h2>What We Offer at Skin Medical Spa</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>Injectables</h3>
+        <p>Botox, Dysport, Juvederm, Voluma, Restylane, Belotero, Radiesse. Administered by Dr. Colvin — the Allergan national instructor.</p>
+      </div>
+      <div class="service-card">
+        <h3>Laser Treatments</h3>
+        <p>Laser hair removal, vein treatments, skin tightening. Medical-grade equipment and physician oversight on every session.</p>
+      </div>
+      <div class="service-card">
+        <h3>Body Contouring</h3>
+        <p>CoolSculpting for non-surgical fat reduction. Consultation required to determine candidacy and treatment plan.</p>
+      </div>
+      <div class="service-card">
+        <h3>Skin Rejuvenation</h3>
+        <p>Microneedling with PRP, medical-grade chemical peels, microdermabrasion, and clinical facials.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<div id="reviews" class="section">
+  <div class="reviews-header">
+    <span class="label-tag">Patient Reviews</span>
+    <h2>20 Years of Real Results.</h2>
+    <div class="rating-row">
+      <span class="stars-lg">★★★★★</span>
+      <span class="rating-text">4.7 stars &nbsp;·&nbsp; 139 verified Yelp reviews</span>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <blockquote>
+        "Dr. Colvin is meticulous. I have tried multiple places in SF over the years and nothing comes
+        close. The results look natural — no one can tell anything was done, which is exactly the point."
+      </blockquote>
+      <span class="reviewer">Yelp &nbsp;·&nbsp; Marina District</span>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <blockquote>
+        "Stephanie and Erin are phenomenal. The whole team is warm and professional.
+        I have been coming here for three years and have never considered going anywhere else."
+      </blockquote>
+      <span class="reviewer">Yelp &nbsp;·&nbsp; Pacific Heights</span>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <blockquote>
+        "He takes the time to actually explain what he's doing and why.
+        Most places rush you through. Dr. Colvin doesn't. That's why I drive in from Marin."
+      </blockquote>
+      <span class="reviewer">Yelp &nbsp;·&nbsp; Marin County</span>
+    </div>
+  </div>
+</div>
+
+<!-- CTA FINAL -->
+<div id="book" class="cta-bg">
+  <div class="cta-inner">
+    <span class="label-tag">Get Started</span>
+    <h2>Book Your Complimentary Consultation</h2>
+    <p>
+      Meet Dr. Colvin. Walk through your goals. Get an honest recommendation
+      from the physician who trains other physicians — with no obligation to proceed.
+    </p>
+    <a href="#" class="btn-cta">Schedule Now — It's Free</a>
+    <span class="cta-detail">
+      Tue–Thu 10am–5:30pm &nbsp;·&nbsp; Fri 10am–5pm &nbsp;·&nbsp; 1825 Union Street, SF &nbsp;·&nbsp; (415) 409-6500
+    </span>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Skin Medical Spa &nbsp;·&nbsp; 1825 Union Street, San Francisco, CA 94123</p>
+  <p>(415) 409-6500 &nbsp;·&nbsp; skinmedicalspa.com</p>
+</footer>
+
+</body>
+</html>
